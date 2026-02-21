@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeVR — Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c10;
+      --surface: #16161d;
+      --border: rgba(255, 255, 255, 0.06);
+      --text: #c8c8d0;
+      --text-muted: #7a7a8a;
+      --heading: #ededf0;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Subtle gradient glow at the top */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(139, 92, 246, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+
+    .header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .header .updated {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Highlight badges */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.3s;
+    }
+
+    .badge:hover {
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    .badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .badge-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--heading);
+    }
+
+    .badge-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section p {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* Lists styled as cards */
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .info-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .info-list strong {
+      color: var(--heading);
+      font-weight: 500;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .contact-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .contact-card a:hover {
+      color: #a78bfa;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .container {
+        padding: 40px 18px 60px;
+      }
+
+      .header h1 {
+        font-size: 1.7rem;
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.1s; }
+    .fade-in:nth-child(3) { animation-delay: 0.15s; }
+    .fade-in:nth-child(4) { animation-delay: 0.2s; }
+    .fade-in:nth-child(5) { animation-delay: 0.25s; }
+    .fade-in:nth-child(6) { animation-delay: 0.3s; }
+    .fade-in:nth-child(7) { animation-delay: 0.35s; }
+    .fade-in:nth-child(8) { animation-delay: 0.4s; }
+    .fade-in:nth-child(9) { animation-delay: 0.45s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header fade-in">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" fill="none" stroke="white" stroke-width="1.8"/></svg>
+        </div>
+        <span class="logo-text">VibeVR</span>
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: February 7, 2026</p>
+    </div>
+
+    <!-- Highlights -->
+    <div class="highlights fade-in">
+      <div class="badge">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </div>
+        <div>
+          <div class="badge-label">No Analytics</div>
+          <div class="badge-sub">Zero tracking</div>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="badge-label">No Accounts</div>
+          <div class="badge-sub">No sign-up needed</div>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0119 12.55M5 12.55a10.94 10.94 0 015.17-2.39M10.71 5.05A16 16 0 0122.56 9M1.42 9a15.91 15.91 0 014.7-2.88M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
+        </div>
+        <div>
+          <div class="badge-label">Fully Offline</div>
+          <div class="badge-sub">No network requests</div>
+        </div>
+      </div>
+      <div class="badge">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div>
+          <div class="badge-label">No Ads</div>
+          <div class="badge-sub">No ad tracking</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview -->
+    <div class="section fade-in">
+      <h2>Overview</h2>
+      <p>VibeVR is a VR video player that lets you watch any video in split-screen mode for Google Cardboard and similar VR headsets. We are committed to protecting your privacy.</p>
+    </div>
+
+    <!-- Data Collection -->
+    <div class="section fade-in">
+      <h2>Data Collection</h2>
+      <p>VibeVR does not collect, store, or transmit any personal data. Specifically:</p>
+      <ul class="info-list">
+        <li><span><strong>No analytics</strong> — We do not track app usage or behavior.</span></li>
+        <li><span><strong>No accounts</strong> — No sign-up or login is required.</span></li>
+        <li><span><strong>No network requests</strong> — The app works entirely offline.</span></li>
+        <li><span><strong>No advertising</strong> — The app contains no ads or ad tracking.</span></li>
+      </ul>
+    </div>
+
+    <!-- Device Permissions -->
+    <div class="section fade-in">
+      <h2>Device Permissions</h2>
+      <p>VibeVR requests the following permissions:</p>
+      <ul class="info-list">
+        <li><span><strong>Storage / Media access</strong> — To import video files from your device. Videos are copied to the app's private storage and are not shared with anyone.</span></li>
+        <li><span><strong>Gyroscope / Accelerometer sensors</strong> — To enable head tracking for the VR experience. Sensor data is used locally in real-time and is never recorded or transmitted.</span></li>
+      </ul>
+    </div>
+
+    <!-- Data Storage -->
+    <div class="section fade-in">
+      <h2>Data Storage</h2>
+      <p>All data (imported videos and your video library list) is stored locally on your device only. Nothing is uploaded to any server. When you delete a video from the app, the file is permanently removed from app storage.</p>
+    </div>
+
+    <!-- Third-Party Services -->
+    <div class="section fade-in">
+      <h2>Third-Party Services</h2>
+      <p>VibeVR does not use any third-party services, SDKs, or analytics platforms.</p>
+    </div>
+
+    <!-- Children's Privacy -->
+    <div class="section fade-in">
+      <h2>Children's Privacy</h2>
+      <p>VibeVR does not knowingly collect any information from children under 13.</p>
+    </div>
+
+    <!-- Changes -->
+    <div class="section fade-in">
+      <h2>Changes to This Policy</h2>
+      <p>We may update this privacy policy from time to time. Any changes will be reflected on this page with an updated date.</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-card fade-in">
+      <p>Have questions about this privacy policy?</p>
+      <a href="mailto:nebulix.labz@gmail.com">nebulix.labz@gmail.com</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer fade-in">
+      © 2026 VibeVR · Cyberpeak Apps
+    </div>
+
+  </div>
+
+</body>
+</html>
